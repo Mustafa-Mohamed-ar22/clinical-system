@@ -1,0 +1,57 @@
+﻿@model List<PatientForAllPatientsView>
+
+@{
+    ViewData["Title"] = "All Patients";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">All Patients</h2>
+
+    <!-- Search Input -->
+    <input type="text" id="search" class="form-control mb-3" placeholder="Search by name..." />
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Visit Date</th>
+                    <th>History</th>
+                    <th>Complain</th>
+                    <th>Decision</th>
+                    <th>Re-Exam</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable">
+                @foreach (var patient in Model)
+                {
+                    <tr>
+                        <td>@patient.Name</td>
+                        <td>@patient.Age</td>
+                        <td>@(patient.VisitDate.HasValue ? patient.VisitDate.Value.ToString("yyyy-MM-dd") : "Not Available")</td>
+                        <td>@patient.History</td>
+                        <td>@patient.Complain</td>
+                        <td>@patient.Decision</td>
+                        <td>
+                            <a href="/Reports/GetPatientIDFromView?id=@patient.PatientId" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script>
+    document.getElementById("search").addEventListener("keyup", function () {
+        var searchValue = this.value.toLowerCase();
+        var rows = document.querySelectorAll("#patientTable tr");
+
+        rows.forEach(function (row) {
+            var name = row.cells[0].textContent.toLowerCase();
+            row.style.display = name.includes(searchValue) ? "" : "none";
+        });
+    });
+</script>

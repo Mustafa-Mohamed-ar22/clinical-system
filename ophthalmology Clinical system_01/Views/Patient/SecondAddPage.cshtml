@@ -1,0 +1,800 @@
+@* @model ophthalmology_Clinical_system_01.Views.ModelViews.EyeExamWithDecision
+
+@{
+    ViewData["Title"] = "Eye Examination Details";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="text-center mb-4">Eye Examination Details</h2>
+    <div class="alert alert-info">
+        Patient: @TempData["PatientName"] - Age: @TempData["PatientAge"]
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@modelError.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-controller="Patient" asp-action="SaveEyeExam" method="post">
+        @{
+            var examId = Model?.examination?.ExamId ?? TempData["ExamId"];
+        }
+        <input type="hidden" name="id" value="@examId" />
+
+        <div class="row">
+            <!-- Left Eye Column -->
+            <div class="col-md-6 border-end">
+                <h3 class="text-center mb-4">Left Eye</h3>
+                <div class="form-group mb-3">
+                    <label class="control-label">Visual Acuity (VA)</label>
+                    <input name="LeftVa" class="form-control" type="number" step="0.01"  />
+                    <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Best Corrected VA (BCVA)</label>
+                    <input name="LeftBcva" class="form-control" type="number" step="0.01"  />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cycloplegic Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="LeftCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="LeftCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="LeftCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">G Readings </label>
+                    <div class="input-group mb-2">
+                        <input name="GLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="GLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="GLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">R Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="RLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="RLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">IOP</label>
+                    <input name="LeftIop" class="form-control" type="number" step="0.01" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Lens</label>
+                    <select name="LeftLens" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Cataract">Cataract</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cornea</label>
+                    <select name="LeftCornea" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Hazy">Hazy</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Adnexa</label>
+                    <select name="LeftAdnexa" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Abnormal">Abnormal</option>
+                    </select>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">PRP</label>
+                    <select name="LPrp" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Done">Done</option>
+                        <option value="Not Done">Not Done</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">IVI</label>
+                    <select name="LIvi" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Done">Done</option>
+                        <option value="Not Done">Not Done</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">CAT</label>
+                    <select name="LCat" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">YAG</label>
+                    <select name="LYag" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Done">Done</option>
+                        <option value="Not Done">Not Done</option>
+                    </select>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Fundus</label>
+                    <textarea name="LFundus" class="form-control" rows="1"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Squint</label>
+                    <textarea name="LSquint" class="form-control" rows="1"></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Post Segment Remarks</label>
+                    <textarea name="LPostSegmentRemarks" class="form-control" rows="1"></textarea>
+                </div>
+            </div>
+
+            <!-- Right Eye Column -->
+            <div class="col-md-6">
+                <h3 class="text-center mb-4">Right Eye</h3>
+                <div class="form-group mb-3">
+                    <label class="control-label">Visual Acuity (VA)</label>
+                    <input name="RightVa" class="form-control" type="number" step="0.01" />
+                    <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Best Corrected VA (BCVA)</label>
+                    <input name="RightBcva" class="form-control" type="number" step="0.01" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cycloplegic Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RightCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="RightCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="RightCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">G Readings </label>
+                    <div class="input-group mb-2">
+                        <input name="GRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="GRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="GRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">R Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                        <input name="RRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                        <input name="RRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                    </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">IOP</label>
+                    <input name="RightIop" class="form-control" type="number" step="0.01"/>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Lens</label>
+                    <select name="RightLens" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Cataract">Cataract</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cornea</label>
+                    <select name="RightCornea" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Hazy">Hazy</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Adnexa</label>
+                    <select name="RightAdnexa" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Abnormal">Abnormal</option>
+                    </select>
+                </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">PRP</label>
+                        <select name="RPrp" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">IVI</label>
+                        <select name="RIvi" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">CAT</label>
+                        <select name="RCat" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">YAG</label>
+                        <select name="RYag" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">Fundus</label>
+                        <textarea name="RFundus" class="form-control" rows="1"></textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Squint</label>
+                        <textarea name="RSquint" class="form-control" rows="1"></textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Post Segment Remarks</label>
+                        <textarea name="RPostSegmentRemarks" class="form-control" rows="1"></textarea>
+                    </div>
+            </div>
+        </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Decision</label>
+                <textarea name="decision" class="form-control" rows="1"></textarea>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <button type="submit" class="btn btn-primary btn-lg">Save Examination</button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+ *@
+
+                @model ophthalmology_Clinical_system_01.Views.ModelViews.EyeExamWithDecision
+
+@{
+    ViewData["Title"] = "Eye Examination Details";
+}
+
+<style>
+    .custom-card {
+        background: linear-gradient(to right, #f8f9fa, #ffffff);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    .eye-header {
+        background: linear-gradient(to right, #2c3e50, #3498db);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .left-eye-section {
+        border-right: 2px solid #e0e0e0;
+        padding-right: 25px;
+    }
+    .right-eye-section {
+        padding-left: 25px;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+    }
+    .reading-group input {
+        border-radius: 8px;
+        margin: 0 5px;
+    }
+    .patient-info {
+        background: linear-gradient(to right, #3498db, #2980b9);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .section-label {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    .custom-btn-primary {
+        background: linear-gradient(to right, #2c3e50, #3498db);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        color: white;
+    }
+    .custom-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        color: white;
+    }
+    .custom-btn-secondary {
+        background: linear-gradient(to right, #95a5a6, #7f8c8d);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        color: white;
+    }
+    .custom-btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(127, 140, 141, 0.3);
+        color: white;
+    }
+    .input-group-readings {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .input-group-readings input {
+        flex: 1;
+    }
+    .reading-label {
+        background: #f8f9fa;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        color: #2c3e50;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="custom-card p-4">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-eye me-2"></i>Eye Examination Details
+        </h2>
+
+        <div class="patient-info">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="fas fa-user me-2"></i>Patient: @TempData["PatientName"]
+                </div>
+                <div class="col-md-6">
+                    <i class="fas fa-birthday-cake me-2"></i>Age: @TempData["PatientAge"]
+                </div>
+            </div>
+        </div>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <ul class="mb-0">
+                    @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@modelError.ErrorMessage</li>
+                    }
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <form asp-controller="Patient" asp-action="SaveEyeExam" method="post">
+            @{
+                var examId = Model?.examination?.ExamId ?? TempData["ExamId"];
+            }
+            <input type="hidden" name="id" value="@examId" />
+
+            <div class="row">
+                <!-- Left Eye Column -->
+                <div class="col-md-6 left-eye-section">
+                    <div class="eye-header">
+                        <h3 class="text-center mb-0">
+                            <i class="fas fa-eye me-2"></i>Left Eye
+                        </h3>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-chart-line me-2"></i>Visual Acuity (VA)
+                        </label>
+                        <input name="LeftVa" class="form-control" type="number" step="0.01" />
+                        <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-glasses me-2"></i>Best Corrected VA (BCVA)
+                        </label>
+                        <input name="LeftBcva" class="form-control" type="number" step="0.01" />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-microscope me-2"></i>Cycloplegic Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="LeftCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="LeftCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="LeftCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-ruler me-2"></i>G Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="GLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="GLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="GLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-ruler-combined me-2"></i>R Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="RLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="RLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="RLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-tachometer-alt me-2"></i>IOP
+                        </label>
+                        <input name="LeftIop" class="form-control" type="number" step="0.01" />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye me-2"></i>Lens
+                        </label>
+                        <select name="LeftLens" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Cataract">Cataract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-circle me-2"></i>Cornea
+                        </label>
+                        <select name="LeftCornea" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Hazy">Hazy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-notes-medical me-2"></i>Adnexa
+                        </label>
+                        <select name="LeftAdnexa" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Abnormal">Abnormal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-laser me-2"></i>PRP
+                        </label>
+                        <select name="LPrp" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-syringe me-2"></i>IVI
+                        </label>
+                        <select name="LIvi" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye-slash me-2"></i>CAT
+                        </label>
+                        <select name="LCat" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-laser-pointer me-2"></i>YAG
+                        </label>
+                        <select name="LYag" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye me-2"></i>Fundus
+                        </label>
+                        <textarea name="LFundus" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-arrows-alt me-2"></i>Squint
+                        </label>
+                        <textarea name="LSquint" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-comment-medical me-2"></i>Post Segment Remarks
+                        </label>
+                        <textarea name="LPostSegmentRemarks" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <!-- Right Eye Column -->
+                <div class="col-md-6 right-eye-section">
+                    <div class="eye-header">
+                        <h3 class="text-center mb-0">
+                            <i class="fas fa-eye me-2"></i>Right Eye
+                        </h3>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-chart-line me-2"></i>Visual Acuity (VA)
+                        </label>
+                        <input name="RightVa" class="form-control" type="number" step="0.01" />
+                        <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-glasses me-2"></i>Best Corrected VA (BCVA)
+                        </label>
+                        <input name="RightBcva" class="form-control" type="number" step="0.01" />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-microscope me-2"></i>Cycloplegic Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="RightCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="RightCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="RightCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-ruler me-2"></i>G Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="GRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="GRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="GRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-ruler-combined me-2"></i>R Readings
+                        </label>
+                        <div class="input-group-readings">
+                            <input name="RRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" />
+                            <input name="RRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" />
+                            <input name="RRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" />
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-tachometer-alt me-2"></i>IOP
+                        </label>
+                        <input name="RightIop" class="form-control" type="number" step="0.01" />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye me-2"></i>Lens
+                        </label>
+                        <select name="RightLens" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Cataract">Cataract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-circle me-2"></i>Cornea
+                        </label>
+                        <select name="RightCornea" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Hazy">Hazy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-notes-medical me-2"></i>Adnexa
+                        </label>
+                        <select name="RightAdnexa" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Abnormal">Abnormal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-laser me-2"></i>PRP
+                        </label>
+                        <select name="RPrp" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-syringe me-2"></i>IVI
+                        </label>
+                        <select name="RIvi" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye-slash me-2"></i>CAT
+                        </label>
+                        <select name="RCat" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-laser-pointer me-2"></i>YAG
+                        </label>
+                        <select name="RYag" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Done">Done</option>
+                            <option value="Not Done">Not Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-eye me-2"></i>Fundus
+                        </label>
+                        <textarea name="RFundus" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-arrows-alt me-2"></i>Squint
+                        </label>
+                        <textarea name="RSquint" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-comment-medical me-2"></i>Post Segment Remarks
+                        </label>
+                        <textarea name="RPostSegmentRemarks" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="form-group mb-4">
+                        <label class="section-label">
+                            <i class="fas fa-clipboard-check me-2"></i>Decision
+                        </label>
+                        <textarea name="decision" class="form-control" rows="3"
+                                  placeholder="Enter your medical decision here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn custom-btn-primary me-3">
+                        <i class="fas fa-save me-2"></i>Save Examination
+                    </button>
+                    <a asp-controller="Home" asp-action="Index" class="btn custom-btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            $('html').css('scroll-behavior', 'smooth');
+
+            $('.form-control, .form-select').focus(function () {
+                $(this).parent().addClass('was-validated');
+            });
+
+            $('[data-bs-toggle="tooltip"]').tooltip();
+
+            $('.form-group').hover(
+                function () {
+                    $(this).addClass('shadow-sm');
+                },
+                function () {
+                    $(this).removeClass('shadow-sm');
+                }
+            );
+        });
+    </script>
+}

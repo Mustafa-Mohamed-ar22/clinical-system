@@ -1,0 +1,491 @@
+﻿@* @model ophthalmology_Clinical_system_01.Models.ViewModels.PatientDataWillbeReported
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .report-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .report-header {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-item {
+            margin: 5px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <div class="report-header">Patient Examination Report</div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Name:</span> @Model.Name</p>
+            <p class="data-item"><span class="label">Age:</span> @Model.Age</p>
+            <p class="data-item"><span class="label">Contact Info:</span> @(Model.ContactInfo ?? "__")</p>
+            <p class="data-item"><span class="label">Exam Date:</span> @Model.ExamDate</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Medical History:</span> @(Model.History ?? "__")</p>
+            <p class="data-item"><span class="label">Complaint:</span> @(Model.Complain ?? "__")</p>
+            <p class="data-item"><span class="label">Decision:</span> @(Model.Decision ?? "__")</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Eye Side:</span> @(Model.EyeSide?.Item1 ?? "__") / @(Model.EyeSide?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">Visual Acuity (VA):</span> @(Model.Va?.Item1?.ToString() ?? "__") / @(Model.Va?.Item2?.ToString() ?? "__")</p>
+            <p class="data-item"><span class="label">Best Corrected VA (BCVA):</span> @(Model.Bcva?.Item1?.ToString() ?? "__") / @(Model.Bcva?.Item2?.ToString() ?? "__")</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Cyclo Readings:</span></p>
+            <p class="data-item">@("Cyclo Read1: " + (Model.Cycloread1?.Item1?.ToString() ?? "__") + " / " + (Model.Cycloread1?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("Cyclo Read2: " + (Model.Cycloread2?.Item1?.ToString() ?? "__") + " / " + (Model.Cycloread2?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("Cyclo Read3: " + (Model.Cycloread3?.Item1?.ToString() ?? "__") + " / " + (Model.Cycloread3?.Item2?.ToString() ?? "__"))</p>
+        </div>
+        <div class="section">
+            <p class="data-item"><span class="label">G Readings:</span></p>
+            <p class="data-item">@("G Read1: " + (Model.Gread1?.Item1?.ToString() ?? "__") + " / " + (Model.Gread1?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("G Read2: " + (Model.Gread2?.Item1?.ToString() ?? "__") + " / " + (Model.Gread2?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("G Read3: " + (Model.Gread3?.Item1?.ToString() ?? "__") + " / " + (Model.Gread3?.Item2?.ToString() ?? "__"))</p>
+        </div>
+        <div class="section">
+            <p class="data-item"><span class="label">R Readings:</span></p>
+            <p class="data-item">@("R Read1: " + (Model.R1?.Item1?.ToString() ?? "__") + " / " + (Model.R1?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("R Read2: " + (Model.R2?.Item1?.ToString() ?? "__") + " / " + (Model.R2?.Item2?.ToString() ?? "__"))</p>
+            <p class="data-item">@("R Read3: " + (Model.R3?.Item1?.ToString() ?? "__") + " / " + (Model.R3?.Item2?.ToString() ?? "__"))</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Intraocular Pressure (IOP):</span> @(Model.Iop?.Item1?.ToString() ?? "__") / @(Model.Iop?.Item2?.ToString() ?? "__")</p>
+            <p class="data-item"><span class="label">Lens:</span> @(Model.Lens?.Item1 ?? "__") / @(Model.Lens?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">Fundus:</span> @(Model.Fundus?.Item1 ?? "__") / @(Model.Fundus?.Item2 ?? "__")</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Adnexa:</span> @(Model.Adnexa?.Item1 ?? "__") / @(Model.Adnexa?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">Cornea:</span> @(Model.Cornea?.Item1 ?? "__") / @(Model.Cornea?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">Squint:</span> @(Model.Squint?.Item1 ?? "__") / @(Model.Squint?.Item2 ?? "__")</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">PRP:</span> @(Model.Prp?.Item1 ?? "__") / @(Model.Prp?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">IVI:</span>@(Model.Ivi?.Item1 ?? "__") / @(Model.Ivi?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">Cataract (CAT):</span> @(Model.Cat?.Item1 ?? "__") / @(Model.Cat?.Item2 ?? "__")</p>
+            <p class="data-item"><span class="label">YAG Laser:</span>@(Model.Yag?.Item1 ?? "__") / @(Model.Yag?.Item2 ?? "__")</p>
+        </div>
+
+        <div class="section">
+            <p class="data-item"><span class="label">Post Segment Remarks:</span> @(Model.PostSegmentRemarks?.Item1 ?? "__") / @(Model.PostSegmentRemarks?.Item2 ?? "__")</p>
+        </div>
+        <div class="report-actions" style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+            <a href="/Reports/GetPatientIDFromView?id=@Model.id&viewname=edit" class="btn btn-primary">Edit Report</a>
+            <a href="/Home/Index" class="btn btn-primary">Ok</a>
+        </div>
+    </div>
+</body>
+</html> *@
+
+
+@model ophthalmology_Clinical_system_01.Models.ViewModels.PatientDataWillbeReported
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Report - @Model.Name</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/GoToViewReport.css">
+</head>
+<body>
+
+    <div class="report-container">
+        <div class="report-header">
+            <h1><i class="fas fa-file-medical"></i> Ophthalmological Examination Report</h1>
+            <p>Report Generated: @DateTime.Now.ToString("MMMM dd, yyyy HH:mm")</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-user"></i> Patient Information
+            </div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-id-card"></i> Name</span>
+                    <span class="value">@Model.Name</span>
+                </div>
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-birthday-cake"></i> Age</span>
+                    <span class="value">@Model.Age years</span>
+                </div>
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-phone"></i> Contact Info</span>
+                    <span class="value">@(Model.ContactInfo ?? "Not Provided")</span>
+                </div>
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-calendar"></i> Exam Date</span>
+                    <span class="value">@Model.ExamDate.ToString("MMMM dd, yyyy")</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-notes-medical"></i> Medical Assessment
+            </div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-history"></i> Medical History</span>
+                    <span class="value">@(Model.History ?? "No history recorded")</span>
+                </div>
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-comment-medical"></i> Primary Complaint</span>
+                    <span class="value">@(Model.Complain ?? "No complaints recorded")</span>
+                </div>
+                <div class="data-item">
+                    <span class="label"><i class="fas fa-clipboard-check"></i> Medical Decision</span>
+                    <span class="value">@(Model.Decision ?? "Pending decision")</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-eye"></i> Visual Measurements
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title"><i class="fas fa-eye"></i> Left Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Visual Acuity (VA)</span>
+                        <span class="measurement-value">@(Model.Va?.Item1?.ToString() ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Best Corrected VA (BCVA)</span>
+                        <span class="measurement-value">@(Model.Bcva?.Item1?.ToString() ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">IOP</span>
+                        <span class="measurement-value">@(Model.Iop?.Item1?.ToString() ?? "N/A")</span>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title"><i class="fas fa-eye"></i> Right Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Visual Acuity (VA)</span>
+                        <span class="measurement-value">@(Model.Va?.Item2?.ToString() ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Best Corrected VA (BCVA)</span>
+                        <span class="measurement-value">@(Model.Bcva?.Item2?.ToString() ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">IOP</span>
+                        <span class="measurement-value">@(Model.Iop?.Item2?.ToString() ?? "N/A")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-microscope"></i> Cycloplegic Readings
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye Readings</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 1</div>
+                            <div class="reading-value">@(Model.Cycloread1?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 2</div>
+                            <div class="reading-value">@(Model.Cycloread2?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 3</div>
+                            <div class="reading-value">@(Model.Cycloread3?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye Readings</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 1</div>
+                            <div class="reading-value">@(Model.Cycloread1?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 2</div>
+                            <div class="reading-value">@(Model.Cycloread2?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">Reading 3</div>
+                            <div class="reading-value">@(Model.Cycloread3?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i> G Readings
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 1</div>
+                            <div class="reading-value">@(Model.Gread1?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 2</div>
+                            <div class="reading-value">@(Model.Gread2?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 3</div>
+                            <div class="reading-value">@(Model.Gread3?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 1</div>
+                            <div class="reading-value">@(Model.Gread1?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 2</div>
+                            <div class="reading-value">@(Model.Gread2?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">G Read 3</div>
+                            <div class="reading-value">@(Model.Gread3?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-chart-bar"></i> R Readings
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 1</div>
+                            <div class="reading-value">@(Model.R1?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 2</div>
+                            <div class="reading-value">@(Model.R2?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 3</div>
+                            <div class="reading-value">@(Model.R3?.Item1?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye</div>
+                    <div class="readings-grid">
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 1</div>
+                            <div class="reading-value">@(Model.R1?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 2</div>
+                            <div class="reading-value">@(Model.R2?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                        <div class="reading-box">
+                            <div class="reading-label">R Read 3</div>
+                            <div class="reading-value">@(Model.R3?.Item2?.ToString() ?? "N/A")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-search"></i> Eye Examination Details
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Lens</span>
+                        <span class="measurement-value">@(Model.Lens?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Cornea</span>
+                        <span class="measurement-value">@(Model.Cornea?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Adnexa</span>
+                        <span class="measurement-value">@(Model.Adnexa?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Fundus</span>
+                        <span class="measurement-value">@(Model.Fundus?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Squint</span>
+                        <span class="measurement-value">@(Model.Squint?.Item1 ?? "N/A")</span>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Lens</span>
+                        <span class="measurement-value">@(Model.Lens?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Cornea</span>
+                        <span class="measurement-value">@(Model.Cornea?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Adnexa</span>
+                        <span class="measurement-value">@(Model.Adnexa?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Fundus</span>
+                        <span class="measurement-value">@(Model.Fundus?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">Squint</span>
+                        <span class="measurement-value">@(Model.Squint?.Item2 ?? "N/A")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-procedures"></i> Procedures
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">PRP</span>
+                        <span class="measurement-value">@(Model.Prp?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">IVI</span>
+                        <span class="measurement-value">@(Model.Ivi?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">CAT</span>
+                        <span class="measurement-value">@(Model.Cat?.Item1 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">YAG</span>
+                        <span class="measurement-value">@(Model.Yag?.Item1 ?? "N/A")</span>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye</div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">PRP</span>
+                        <span class="measurement-value">@(Model.Prp?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">IVI</span>
+                        <span class="measurement-value">@(Model.Ivi?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">CAT</span>
+                        <span class="measurement-value">@(Model.Cat?.Item2 ?? "N/A")</span>
+                    </div>
+                    <div class="measurement-item">
+                        <span class="measurement-label">YAG</span>
+                        <span class="measurement-value">@(Model.Yag?.Item2 ?? "N/A")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-comment-medical"></i> Post Segment Remarks
+            </div>
+            <div class="eye-measurements">
+                <div class="eye-column">
+                    <div class="eye-title">Left Eye</div>
+                    <div class="data-item">
+                        <span class="value">@(Model.PostSegmentRemarks?.Item1 ?? "No remarks")</span>
+                    </div>
+                </div>
+                <div class="eye-column">
+                    <div class="eye-title">Right Eye</div>
+                    <div class="data-item">
+                        <span class="value">@(Model.PostSegmentRemarks?.Item2 ?? "No remarks")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-actions">
+            <a href="/Reports/GetPatientIDFromView?id=@Model.id&viewname=edit" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit Report
+            </a>
+            <a href="/Home/Index" class="btn btn-primary">
+                <i class="fas fa-home"></i> Return to Home
+            </a>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.matchMedia('print').matches) {
+                const actionDiv = document.querySelector('.report-actions');
+                const printBtn = document.createElement('button');
+                printBtn.className = 'btn btn-primary';
+                printBtn.innerHTML = '<i class="fas fa-print"></i> Print Report';
+                printBtn.onclick = function () { window.print(); };
+                actionDiv.appendChild(printBtn);
+            }
+        });
+    </script>
+    
+</body>
+</html>
+
+            

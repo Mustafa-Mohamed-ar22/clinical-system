@@ -1,0 +1,164 @@
+@model ophthalmology_Clinical_system_01.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <!-- Quick Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Patients</h5>
+                    <h2 class="display-4">@Model.TotalPatients</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Today's Examinations</h5>
+                    <h2 class="display-4">@Model.TodayExaminations</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Doctors</h5>
+                    <h2 class="display-4">@Model.TotalDoctors</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Today's Revenue</h5>
+                    <h2 class="display-4">$@Model.TodayRevenue.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <div class="d-flex gap-2">
+                        <a href="@Url.Action("GoToPage1", "Patient")" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> New Patient
+                        </a>
+                        <a href="/Patient/SearchPatients" class="btn btn-secondary">
+                            <i class="fas fa-search"></i> Search Patients
+                        </a>
+                        <a href="#" class="btn btn-success">
+                            <i class="fas fa-calendar-plus"></i> New Examination
+                        </a>
+                        <a href="#" class="btn btn-info text-white">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Patients -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Recent Patients</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Last Visit</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var patient in Model.RecentPatients)
+                                {
+                                    <tr>
+                                        <td>@patient.Name</td>
+                                        <td>@patient.Age</td>
+                                        <td>@(patient.LastVisit?.ToString("MM/dd/yyyy") ?? "N/A")</td>
+                                        <td>
+                                            <a href="/Reports/GetPatientIDFromView?id=@patient.PatientId" class="btn btn-sm btn-outline-primary">View</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Examinations -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Today's Examinations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var exam in Model.TodayExaminationsList)
+                                {
+                                    <tr>
+                                        <td>@exam.ExamTime</td>
+                                        <td>@exam.PatientName</td>
+                                        <td>@exam.DoctorName.Substring(0,exam.DoctorName.IndexOf(' '))</td>
+                                        <td>
+                                            <a href="/Reports/GetPatientIDFromView?id=@(exam.ExamId)" class="btn btn-sm btn-outline-primary">Details</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+    </style>
+}

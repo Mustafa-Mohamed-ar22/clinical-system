@@ -1,0 +1,508 @@
+﻿@model PatientDataWillbeReported
+@{
+    ViewData["Title"] = "Eye Examination Details Editing";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="text-center mb-4">Eye Examination Details</h2>
+    <div class="alert alert-info">
+        Patient: @TempData["PatientName"] - Age: @TempData["PatientAge"]
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@modelError.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form action="/Patient/SaveEyeExam?anything=mosalah" method="post">
+        @{
+            var examId = Model?.id ?? TempData["ExamId"];
+        }
+        <input type="hidden" name="id" value="@examId" />
+
+        <div class="row">
+            <!-- Left Eye Column -->
+            <div class="col-md-6 border-end">
+                <h3 class="text-center mb-4">Left Eye</h3>
+                <div class="form-group mb-3">
+                    <label class="control-label">Visual Acuity (VA)</label>
+                    <input name="LeftVa" class="form-control" type="number" step="0.01"  value="@Model.Va.Item1" />
+                    <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Best Corrected VA (BCVA)</label>
+                    <input name="LeftBcva" class="form-control" type="number" step="0.01"  value="@Model.Bcva.Item1" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cycloplegic Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="LeftCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.Cycloread1.Item1"/>
+                        <input name="LeftCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.Cycloread2.Item1" />
+                        <input name="LeftCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.Cycloread3.Item1" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">G Readings </label>
+                    <div class="input-group mb-2">
+                        <input name="GLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.Gread1.Item1"/>
+                        <input name="GLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.Gread2.Item1" />
+                        <input name="GLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.Gread3.Item1" />
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">R Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RLeftread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.R1.Item1"/>
+                        <input name="RLeftread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.R2.Item1"/>
+                        <input name="RLeftread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.R3.Item1"/>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">IOP</label>
+                    <input name="LeftIop" class="form-control" type="number" step="0.01" value="@Model.Iop.Item1" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Lens</label>
+                    <select name="LeftLens" class="form-select">
+                        <option value="" selected>Select...</option>
+                    @{
+                        if(Model.Lens.Item1=="Clear")
+                        {
+                                <option value="Clear" selected>Clear</option>
+                                <option value="Cataract">Cataract</option>
+                        }
+                            else if (Model.Lens.Item1 == "Cataract")
+                        {
+                                <option value="Clear">Clear</option>
+                                <option value="Cataract" selected>Cataract</option>
+                        }else
+                        {
+                            <option value="Clear">Clear</option>
+                            <option value="Cataract">Cataract</option>
+                        }
+                    }
+                        
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cornea</label>
+                    <select name="LeftCornea" class="form-select">
+                        <option value="" selected>Select...</option>
+                    @{
+                        if (Model.Cornea.Item1 == "Clear")
+                        {
+                                <option value="Clear" selected>Clear</option>
+                                <option value="Hazy">Hazy</option>
+                        }
+                        else if (Model.Cornea.Item1 == "Hazy")
+                        {
+                            <option value="Clear">Clear</option>
+                            <option value="Hazy" selected>Hazy</option>
+                        }
+                        else
+                        {
+                                <option value="Clear">Clear</option>
+                                <option value="Hazy">Hazy</option>
+                        }
+                    }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Adnexa</label>
+                    <select name="LeftAdnexa" class="form-select">
+                        <option value="" selected>Select...</option>
+                        @{
+                            if (Model.Adnexa.Item1 == "Normal")
+                        {
+                                <option value="Normal" selected>Normal</option>
+                                <option value="Abnormal">Abnormal</option>
+                        }
+                        else if (Model.Adnexa.Item1 == "Abnormal")
+                        {
+                                <option value="Normal">Normal</option>
+                                <option value="Abnormal" selected>Abnormal</option>
+                        }else
+                        {
+                                <option value="Normal">Normal</option>
+                                <option value="Abnormal">Abnormal</option>
+                        }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">PRP</label>
+                    <select name="LPrp" class="form-select">
+                        <option value="" selected>Select...</option>
+                        @{
+                            if (Model.Prp.Item1 == "Done")
+                            {
+                                <option value="Done" selected>Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                            else if (Model.Prp.Item1 == "Not Done")
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done" selected>Not Done</option>
+                            }
+                            else
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">IVI</label>
+                    <select name="LIvi" class="form-select">
+                        <option value="" selected>Select...</option>
+                        @{
+                            if (Model.Ivi.Item1 == "Done")
+                            {
+                                <option value="Done" selected>Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                            else if (Model.Ivi.Item1 == "Not Done")
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done" selected>Not Done</option>
+                            }
+                            else
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">CAT</label>
+                    <select name="LCat" class="form-select">
+                        <option value="" selected>Select...</option>
+                        @{
+                            if (Model.Cat.Item1 == "Present")
+                            {
+                                <option value="Present" selected>Present</option>
+                                <option value="Absent">Absent</option>
+                            }
+                            else if (Model.Cat.Item1 == "Absent")
+                            {
+                                <option value="Present">Present</option>
+                                <option value="Absent" selected>Absent</option>
+                            }
+                            else
+                            {
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">YAG</label>
+                    <select name="LYag" class="form-select">
+                        <option value="" selected>Select...</option>
+                        @{
+                            if (Model.Yag.Item1 == "Done")
+                            {
+                                <option value="Done" selected>Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                            else if (Model.Yag.Item1 == "Not Done")
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done" selected>Not Done</option>
+                            }
+                            else
+                            {
+                                <option value="Done">Done</option>
+                                <option value="Not Done">Not Done</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Fundus</label>
+                    <textarea name="LFundus" class="form-control" rows="1">@Model.Fundus.Item1</textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Squint</label>
+                    <textarea name="LSquint" class="form-control" rows="1">@Model.Squint.Item1</textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Post Segment Remarks</label>
+                    <textarea name="LPostSegmentRemarks" class="form-control" rows="1">@Model.PostSegmentRemarks.Item1</textarea>
+                </div>
+            </div>
+
+            <!-- Right Eye Column -->
+            <div class="col-md-6">
+                <h3 class="text-center mb-4">Right Eye</h3>
+                <div class="form-group mb-3">
+                    <label class="control-label">Visual Acuity (VA)</label>
+                    <input name="RightVa" class="form-control" type="number" step="0.01"  value="@Model.Va.Item2"/>
+                    <small class="text-muted">Format: XX.XX (e.g., 6.12)</small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Best Corrected VA (BCVA)</label>
+                    <input name="RightBcva" class="form-control" type="number" step="0.01"  value="@Model.Bcva.Item2"/>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Cycloplegic Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RightCycloread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.Cycloread1.Item2" />
+                        <input name="RightCycloread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.Cycloread2.Item2"/>
+                        <input name="RightCycloread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.Cycloread3.Item2"/>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">G Readings </label>
+                    <div class="input-group mb-2">
+                        <input name="GRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.Gread1.Item2"/>
+                        <input name="GRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.Gread2.Item2"/>
+                        <input name="GRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.Gread3.Item2"/>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">R Readings</label>
+                    <div class="input-group mb-2">
+                        <input name="RRightread1" class="form-control" type="number" step="0.001" placeholder="Reading 1" value="@Model.R1.Item2" />
+                        <input name="RRightread2" class="form-control" type="number" step="0.001" placeholder="Reading 2" value="@Model.R2.Item2"/>
+                        <input name="RRightread3" class="form-control" type="number" step="0.001" placeholder="Reading 3" value="@Model.R3.Item2"/>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">IOP</label>
+                        <input name="RightIop" class="form-control" type="number" step="0.01"  value="@Model.Iop.Item2" />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Lens</label>
+                        <select name="RightLens" class="form-select">
+                            <option value="" selected>Select...</option>
+                    @{
+                        if (Model.Lens.Item2 == "Clear")
+                        {
+                                    <option value="Clear" selected>Clear</option>
+                                    <option value="Cataract">Cataract</option>
+                        }
+                                else if (Model.Lens.Item2 == "Cataract")
+                        {
+                                    <option value="Clear">Clear</option>
+                                    <option value="Cataract" selected>Cataract</option>
+                        }else
+                        {
+                                    <option value="Clear">Clear</option>
+                                    <option value="Cataract">Cataract</option>
+                        }
+                    }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Cornea</label>
+                        <select name="RightCornea" class="form-select">
+                            <option value="" selected>Select...</option>
+                    @{
+                        if (Model.Cornea.Item2 == "Clear")
+                        {
+                                    <option value="Clear" selected>Clear</option>
+                                    <option value="Hazy">Hazy</option>
+                        }
+                        else if (Model.Cornea.Item2 == "Hazy")
+                        {
+                                    <option value="Clear">Clear</option>
+                                    <option value="Hazy" selected>Hazy</option>
+                        }else
+                        {
+                                    <option value="Clear">Clear</option>
+                                    <option value="Hazy">Hazy</option>
+                        }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Adnexa</label>
+                        <select name="RightAdnexa" class="form-select">
+                            <option value="" selected>Select...</option>
+                    @{
+                        if (Model.Adnexa.Item2 == "Normal")
+                        {
+                                    <option value="Normal" selected>Normal</option>
+                                    <option value="Abnormal">Abnormal</option>
+                        }
+                                else if (Model.Adnexa.Item2 == "Abnormal")
+                        {
+                                    <option value="Normal">Normal</option>
+                                    <option value="Abnormal" selected>Abnormal</option>
+                        }else
+                        {
+                                    <option value="Normal">Normal</option>
+                                    <option value="Abnormal" >Abnormal</option>
+                        }
+                    }
+                        </select>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="control-label">PRP</label>
+                        <select name="RPrp" class="form-select">
+                            <option value="" selected>Select...</option>
+                            @{
+                                if (Model.Prp.Item2 == "Done")
+                                {
+                                    <option value="Done" selected>Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                                else if (Model.Prp.Item2 == "Not Done")
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done" selected>Not Done</option>
+                                }
+                                else
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">IVI</label>
+                        <select name="RIvi" class="form-select">
+                            <option value="" selected>Select...</option>
+                            @{
+                                if (Model.Ivi.Item2 == "Done")
+                                {
+                                    <option value="Done" selected>Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                                else if (Model.Ivi.Item2 == "Not Done")
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done" selected>Not Done</option>
+                                }
+                                else
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">CAT</label>
+                        <select name="RCat" class="form-select">
+                            <option value="" selected>Select...</option>
+                            @{
+                                if (Model.Cat.Item2 == "Present")
+                                {
+                                    <option value="Present" selected>Present</option>
+                                    <option value="Absent">Absent</option>
+                                }
+                                else if (Model.Cat.Item2 == "Absent")
+                                {
+                                    <option value="Present">Present</option>
+                                    <option value="Absent" selected>Absent</option>
+                                }
+                                else
+                                {
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">YAG</label>
+                        <select name="RYag" class="form-select">
+                            <option value="" selected>Select...</option>
+                            @{
+                                if (Model.Yag.Item2 == "Done")
+                                {
+                                    <option value="Done" selected>Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                                else if (Model.Yag.Item2 == "Not Done")
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done" selected>Not Done</option>
+                                }
+                                else
+                                {
+                                    <option value="Done">Done</option>
+                                    <option value="Not Done">Not Done</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="control-label">Fundus</label>
+                        <textarea name="RFundus" class="form-control" rows="1">@Model.Fundus.Item2</textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Squint</label>
+                        <textarea name="RSquint" class="form-control" rows="1">@Model.Squint.Item2</textarea>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label">Post Segment Remarks</label>
+                        <textarea name="RPostSegmentRemarks" class="form-control" rows="1">@Model.PostSegmentRemarks.Item2</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Fields for Both Eyes -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Common Examination Details</h3>
+                </div>
+                <div class="col-md-6">
+                    
+                    <div class="form-group mb-3">
+                        <label class="control-label">Decision</label>
+                        <textarea name="decision" class="form-control" rows="1">@Model.Decision</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">Save Examination</button>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+                </div>
+            </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

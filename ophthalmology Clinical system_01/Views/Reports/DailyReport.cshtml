@@ -1,0 +1,139 @@
+﻿@model List<Patient>
+
+@{
+    ViewData["Title"] = "Daily Report";
+    int doctorDisclosure = 100;
+    double doctorPercentage = 0.10;
+    int totalPatients = Model.Count;
+    int totalDisclosure = totalPatients * doctorDisclosure;
+    double assistantSalary = totalDisclosure * doctorPercentage;
+}
+
+<head>
+    <link rel="stylesheet" href="/css/dailyreportcss.css">
+
+</head>
+<div class="report-container">
+    <div class="report-card">
+        <div class="report-header">
+            <h2 class="mb-0">
+                <i class="fas fa-chart-line me-2"></i>
+                Daily Report - @DateTime.Now.ToString("MMMM dd, yyyy")
+            </h2>
+        </div>
+
+        <div class="p-4">
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">
+                        <i class="fas fa-users me-2"></i>Total Patients
+                    </div>
+                    <div class="stat-value">@totalPatients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">
+                        <i class="fas fa-dollar-sign me-2"></i>Total Disclosure
+                    </div>
+                    <div class="stat-value">$@totalDisclosure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">
+                        <i class="fas fa-hand-holding-usd me-2"></i>Assistant Salary
+                    </div>
+                    <div class="stat-value">$@assistantSalary</div>
+                </div>
+            </div>
+
+            <!-- Patient Table -->
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Contact Info</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            int index = 1;
+                            foreach (var patient in Model)
+                            {
+                                <tr>
+                                    <td>@index</td>
+                                    <td>
+                                        <i class="fas fa-user me-2"></i>
+                                        @patient.Name
+                                    </td>
+                                    <td>@patient.Age years</td>
+                                    <td>
+                                        <i class="fas fa-phone me-2"></i>
+                                        @(string.IsNullOrEmpty(patient.ContactInfo) ? "N/A" : patient.ContactInfo)
+                                    </td>
+                                    <td>
+                                        <a href="/Reports/GetPatientIDFromView?id=@patient.PatientId" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    No patients recorded for today.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Financial Summary -->
+            <div class="financial-summary">
+                <h4 class="mb-4">
+                    <i class="fas fa-file-invoice-dollar me-2"></i>
+                    Financial Summary
+                </h4>
+                <div class="summary-item">
+                    <span class="summary-label">Total Patients Seen</span>
+                    <span class="summary-value">@totalPatients</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Disclosure Amount</span>
+                    <span class="summary-value">$@totalDisclosure</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Assistant Salary (10%)</span>
+                    <span class="summary-value">$@assistantSalary</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button onclick="window.print()" class="print-button">
+                    <i class="fas fa-print me-2"></i>Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('html').css('scroll-behavior', 'smooth');
+
+            $('.stat-card').hover(
+                function () { $(this).addClass('shadow-lg'); },
+                function () { $(this).removeClass('shadow-lg'); }
+            );
+        });
+    </script>
+}

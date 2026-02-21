@@ -1,0 +1,382 @@
+﻿@* @model List<MonthlyReportEntry>
+
+@{
+    ViewData["Title"] = "Monthly Report";
+    int doctorDisclosure = 100;
+    double doctorPercentage = 0.10;
+    int totalPatients = Model.Sum(x => x.PatientCount);
+    int totalDisclosure = totalPatients * doctorDisclosure;
+    double assistantSalary = totalDisclosure * doctorPercentage;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Monthly Report - @DateTime.Now.ToString("MMMM yyyy")</h3>
+        </div>
+        <div class="card-body">
+            <h5 class="mb-3">Patient Visits Summary</h5>
+            <table class="table table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Number of Patients</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var entry in Model)
+                        {
+                            <tr>
+                                <td>@entry.Date.ToString("yyyy-MM-dd")</td>
+                                <td>@entry.PatientCount</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="2" class="text-center text-muted">No data available for this month.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="mt-4">
+                <h5>Financial Summary</h5>
+                <ul class="list-group">
+                    <li class="list-group-item">Total Patients: <strong>@totalPatients</strong></li>
+                    <li class="list-group-item">Total Disclosure: <strong>$@totalDisclosure</strong></li>
+                    <li class="list-group-item">Assistant Salary (10%): <strong>$@assistantSalary</strong></li>
+                </ul>
+            </div>
+
+            <div class="mt-5">
+                <h5>Patient Trend This Month</h5>
+                <canvas id="patientsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('patientsChart').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.Select(x => x.Date.ToString("yyyy-MM-dd")))),
+            datasets: [{
+                label: 'Patients Per Day',
+                data: @Html.Raw(Json.Serialize(Model.Select(x => x.PatientCount))),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+ *@
+ @model List<MonthlyReportEntry>
+
+@{
+    ViewData["Title"] = "Monthly Report";
+    int doctorDisclosure = 100;
+    double doctorPercentage = 0.10;
+    int totalPatients = Model.Sum(x => x.PatientCount);
+    int totalDisclosure = totalPatients * doctorDisclosure;
+    double assistantSalary = totalDisclosure * doctorPercentage;
+}
+
+<style>
+    .report-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+    }
+
+    .report-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .report-header {
+        background: linear-gradient(to right, #2c3e50, #3498db);
+        color: white;
+        padding: 1.5rem;
+        position: relative;
+    }
+
+        .report-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #e74c3c, #f1c40f);
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .stat-icon {
+        font-size: 2rem;
+        color: #3498db;
+        margin-bottom: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .stat-label {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .table-section {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .custom-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .custom-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .custom-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+    .chart-container {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+        color: #2c3e50;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .print-button {
+        background: linear-gradient(to right, #2c3e50, #3498db);
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+    @@media print {
+        .print-button {
+            display: none;
+        }
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-card">
+        <div class="report-header">
+            <h2 class="mb-0">
+                <i class="fas fa-chart-line me-2"></i>
+                Monthly Report - @DateTime.Now.ToString("MMMM yyyy")
+            </h2>
+        </div>
+
+        <div class="p-4">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">@totalPatients</div>
+                    <div class="stat-label">Total Patients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-value">$@totalDisclosure</div>
+                    <div class="stat-label">Total Disclosure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="stat-value">$@assistantSalary</div>
+                    <div class="stat-label">Assistant Salary</div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="section-title">
+                    <i class="fas fa-calendar-check"></i>
+                    Daily Patient Visits
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Patients</th>
+                                <th>Daily Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Any())
+                            {
+                                foreach (var entry in Model)
+                                {
+                                    <tr>
+                                        <td>@entry.Date.ToString("MMM dd, yyyy")</td>
+                                        <td>@entry.PatientCount</td>
+                                        <td>$@(entry.PatientCount * doctorDisclosure)</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center py-4">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        No data available for this month
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Patient Trend Analysis
+                </div>
+                <canvas id="patientsChart"></canvas>
+            </div>
+
+            <div class="text-center mt-4">
+                <button onclick="window.print()" class="print-button">
+                    <i class="fas fa-print me-2"></i>Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        //  chart 
+        var ctx = document.getElementById('patientsChart').getContext('2d');
+        var chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.Select(x => x.Date.ToString("MMM dd")))),
+                datasets: [{
+                    label: 'Daily Patient Count',
+                    data: @Html.Raw(Json.Serialize(Model.Select(x => x.PatientCount))),
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    borderColor: '#3498db',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#2c3e50',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#2c3e50',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Patient Visits Trend'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+
+        //  animations 
+        document.addEventListener('DOMContentLoaded', function () {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseover', function () {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                card.addEventListener('mouseout', function () {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+}
